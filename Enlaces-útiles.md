@@ -1,1 +1,2 @@
-Welcome to the EduGES wiki!
+# CARRUSEL FECHA
+https://reactnative.dev/docs/native-components-ios

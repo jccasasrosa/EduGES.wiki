@@ -19,10 +19,18 @@ const vista = () => {
 
 const styles = StyleSheet.create({
   card: {
+    top: 50,
     margin: 24,
     marginTop: 0,
+    paddingTop: 15,
+    paddingBottom: 15,
+    paddingLeft: 10,
     fontSize: 14,
-    borderWidth: 2
+    borderWidth: 2,
+    borderRadius: 15,
+    textAlign: 'left',
+    fontSize: 15,
+    backgroundColor: 'green'
   }
 });
 

@@ -1,0 +1,29 @@
+import React from 'react';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
+
+const num = [["Matemáticas", "09:30"],["Ciencias", "09:30"],["Lengua", "08:30"],["Matemáticas", "15:30"],["Matemáticas", "09:30"]]
+
+const vista = () => {
+  return (
+    <View>
+      <Text>Lista de Elementos</Text>
+      <FlatList 
+        data={num} 
+        renderItem = {
+          ({item}) => 
+            <Text style={styles.card}>{item[0]}: {item[1]}</Text>
+        }/>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  card: {
+    margin: 24,
+    marginTop: 0,
+    fontSize: 14,
+    borderWidth: 2
+  }
+});
+
+export default vista;

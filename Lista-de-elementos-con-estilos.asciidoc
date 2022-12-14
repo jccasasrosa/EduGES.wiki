@@ -17,6 +17,75 @@ const vista = () => {
   );
 };
 
+---------------------------------- Versión 2 ----------------------------------
+
+import React from 'react';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
+
+const num = [["Matemáticas", "09:30"],["Ciencias", "09:30"],["Lengua", "08:30"],["Matemáticas", "15:30"],["Matemáticas", "09:30"]]
+
+const TextoHoraClase = ({ Clase, Hora }) => (
+    <View style={styles.card}>
+      <Text style={styles.textIzq}>{Clase}</Text>
+      <Text style={styles.textDer}>{Hora}</Text>
+    </View>
+  );
+
+const listaClases = () => { 
+  return ( 
+    <View style={styles.navBar}>
+      <FlatList 
+        data = {num}
+        renderItem = {
+          ({item}) => (
+            <TextoHoraClase Clase={item[0]} Hora={item[1]} />
+          )
+      }/>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({ 
+  card: {
+    top: 50, 
+    margin: 24, 
+    marginTop: 0, 
+    paddingTop: 15, 
+    paddingBottom: 15, 
+    paddingLeft: 10, 
+    paddingRight: 10, 
+    fontSize: 15, 
+    borderWidth: 2, 
+    borderRadius: 15, 
+    textAlign: 'left',
+    backgroundColor: '#f4f4f4',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  textIzq: {
+    textAlign: 'left',
+  },  
+  textDer: {
+    textAlign: 'right',
+  }, 
+  navBar: {
+    top: 50, 
+    margin: 0, 
+    marginTop: 0, 
+    paddingTop: 15, 
+    paddingBottom: 15, 
+    paddingLeft: 10,
+    height: 60,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    //backgroundColor: 'blue',
+  },
+});
+
+export default listaClases;
+
+
 const styles = StyleSheet.create({
   card: {
     top: 50,

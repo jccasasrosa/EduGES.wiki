@@ -222,6 +222,9 @@ export default function ListaMateria() {
       <Text style={styles.subtitulo}>Horas de Clase</Text>
       <View>
         <FlatList 
+          style={{
+            flexGrow: 0,
+          }}
           data = {num}
           renderItem = {
             ({item}) => (

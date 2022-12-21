@@ -1,128 +1,84 @@
-import { View, TextInput, StyleSheet, Animated } from 'react-native';
+import React, { useState } from 'react';
+import { View, Image, Text, StyleSheet, TextInput, Button, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard } from 'react-native';
 
-function MyInput(props) {
-  const [offset, setOffset] = useState(new Animated.ValueXY({ x: 0, y: 0 }));
-
-  const handleFocus = () => {
-    // Calcula la posición del input en la pantalla
-    const inputPosition = ReactNative.findNodeHandle(inputRef.current).getBoundingClientRect();
-
-    // Calcula la diferencia entre la posición del input y la parte superior de la pantalla
-    const inputTop = inputPosition.y;
-    const difference = inputTop - offset.y;
-
-    // Si la diferencia es mayor a cero, significa que el input está oculto por la parte superior de la pantalla
-    if (difference > 0) {
-      // Mueve el input hacia arriba hasta que sea visible
-      Animated.spring(offset, {
-        toValue: { x: 0, y: -difference },
-        bounciness: 0,
-      }).start();
-    }
-  };
-
-  const handleBlur = () => {
-    // Vuelve a poner el input en su posición original
-    Animated.spring(offset, {
-      toValue: { x: 0, y: 0 },
-      bounciness: 0,
-    }).start();
-  };
-
-  const inputRef = useRef();
+const LoginScreen = () => {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
 
   return (
-    <Animated.View style={[styles.container, { transform: [{ translateY: offset.y }] }]}>
-      <TextInput
-        ref={inputRef}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        {...props}
-      />
-    </Animated.View>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <KeyboardAvoidingView style={styles.container} behavior="padding" enabled>
+        <Text style={styles.title}>My App</Text>
+        <Image style={styles.image} source={require('./vision.png')} />
+        <View style={styles.inputContainer}>
+          <Image style={styles.icon} source={require('./vision.png')} />
+          <TextInput
+            style={styles.input}
+            placeholder="Usuario"
+            placeholderTextColor="#999"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="next"
+            value={username}
+            onChangeText={(text) => setUsername(text)}
+            onSubmitEditing={() => passwordInput.focus()}
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <Image style={styles.icon} source={require('./vision.png')} />
+          <TextInput
+            style={styles.input}
+            placeholder="Contraseña"
+            placeholderTextColor="#999"
+            secureTextEntry={true}
+            returnKeyType="go"
+            value={password}
+            onChangeText={(text) => setPassword(text)}
+            ref={(input) => { passwordInput = input }}
+          />
+        </View>
+        <Button title="Iniciar sesión" onPress={() => {}} />
+      </KeyboardAvoidingView>
+    </TouchableWithoutFeedback>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+    flex: 1,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center'
   },
-});
-En este ejemplo, se usa la función Animated.spring para mover el input de forma suave hacia arriba cuando se pulsa y volverlo a su posición original cuando se pierde el foco. También se usa la función ReactNative.findNodeHandle para obtener la posición del input en la pantalla y calcular cuánto se debe mover el elemento para que sea visible.
-
-
-
-
-
-**********************************************VERSION CON EL CODIGO PARA EJECUTAR
-
-import { View, TextInput, StyleSheet, Animated } from 'react-native';
-
-function MyInput(props) {
-  const [offset, setOffset] = useState(new Animated.ValueXY({ x: 0, y: 0 }));
-
-  const handleFocus = () => {
-    // Calcula la posición del input en la pantalla
-    const inputPosition = ReactNative.findNodeHandle(inputRef.current).getBoundingClientRect();
-
-    // Calcula la diferencia entre la posición del input y la parte superior de la pantalla
-    const inputTop = inputPosition.y;
-    const difference = inputTop - offset.y;
-
-    // Si la diferencia es mayor a cero, significa que el input está oculto por la parte superior de la pantalla
-    if (difference > 0) {
-      // Mueve el input hacia arriba hasta que sea visible
-      Animated.spring(offset, {
-        toValue: { x: 0, y: -difference },
-        bounciness: 0,
-      }).start();
-    }
-  };
-
-  const handleBlur = () => {
-    // Vuelve a poner el input en su posición original
-    Animated.spring(offset, {
-      toValue: { x: 0, y: 0 },
-      bounciness: 0,
-    }).start();
-  };
-
-  const inputRef = useRef();
-
-  return (
-    <Animated.View style={[styles.container, { transform: [{ translateY: offset.y }] }]}>
-      <TextInput
-        ref={inputRef}
-        onFocus={handleFocus}
-        onBlur={handleBlur}
-        {...props}
-      />
-    </Animated.View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 20
   },
+  image: {
+    width: 100,
+    height: 100,
+    marginBottom: 20
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  icon: {
+    width: 20,
+    height: 20,
+    marginRight: 10
+  },
+  input: {
+    height: 40,
+    width: 300,
+    marginBottom: 20,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+    borderColor: '#333',
+    borderWidth: 1
+  }
 });
-Para usar este componente, simplemente tienes que importarlo y usarlo en tu código de la siguiente manera:
 
-Copy code
-import MyInput from './MyInput';
-
-function MyForm() {
-  return (
-    <View>
-      <MyInput />
-    </View>
-  );
-}
+export default LoginScreen;

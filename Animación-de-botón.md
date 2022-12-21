@@ -1,8 +1,3 @@
-Para hacer que un input de texto en React Native se suba hacia arriba cuando se pulsa, puedes usar la propiedad onFocus del input y una función que modifique la posición del elemento en la pantalla.
-
-Aquí te dejo un ejemplo de cómo podrías hacerlo:
-
-Copy code
 import { View, TextInput, StyleSheet, Animated } from 'react-native';
 
 function MyInput(props) {

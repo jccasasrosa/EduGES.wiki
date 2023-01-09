@@ -16,7 +16,7 @@ const TextoHoraClase = ({ Materia, Hora, Clase, Motivo }) => (
           <Text style={styles.textMat}>{Materia}</Text>
           <Text style={styles.textDer}>{Hora}</Text>
         </View>
-        <Text style={styles.textMotivo}>{Motivo}</Text>
+        <Text numberOfLines={1} style={styles.textMotivo}>{Motivo}</Text>
       </View>
     </View>
   );

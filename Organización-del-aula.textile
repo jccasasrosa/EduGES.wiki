@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { View, Pressable, StyleSheet, Text } from 'react-native';
+import { View, Pressable, StyleSheet, Text, PixelRatio, TouchableOpacity } from 'react-native';
+
+const fontScale = PixelRatio.getPixelSizeForLayoutSize(6.5);
+const fontScaleBotones = PixelRatio.getPixelSizeForLayoutSize(7.0);
 
 const App = () => {
   const [button1, setButton1] = useState(false);
@@ -21,7 +24,6 @@ const App = () => {
     setButton4(updatedButton4);
     setAdditionalButton(updatedAdditionalButton);
   };
-
 
   return (
     <View style={styles.container}>
@@ -58,7 +60,7 @@ const App = () => {
         ]}>
         <Text style={styles.buttonText}>Luces apagadas</Text>
       </Pressable>
-      <Pressable
+      <TouchableOpacity
         style={[
           styles.buttonConfirmarDesactivado,
           additionalButton ? styles.buttonConfirmarActivado : styles.buttonConfirmarDesactivado,
@@ -69,11 +71,11 @@ const App = () => {
           additionalButton ? styles.confirmarButtonTextActivated : styles.confirmarButtonTextDeactivated,
         ]}
         disabled={!additionalButton}>Confirmar</Text>
-      </Pressable>
+      </TouchableOpacity>
 
-      <Pressable style={styles.buttonObservaciones}>
+      <TouchableOpacity style={styles.buttonObservaciones}>
         <Text style={styles.observacionesButtonText}>Observaciones</Text>
-      </Pressable>
+      </TouchableOpacity>
       
     </View>
   );
@@ -84,20 +86,22 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#ecf0f1',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   buttonConfirmarActivado: {
-    top: 80, 
+    top: '4%', 
     width: '80%',
     borderWidth: 2,
-    borderColor: 'blue',
+    borderColor: '#2abbf5',
+    borderRadius: 10,
     padding: 5,
     backgroundColor: 'white',
     alignSelf: 'center',
   },
   buttonConfirmarDesactivado: {
-    top: 80, 
+    top: '4%', 
     width: '80%',
+    borderRadius: 10,
     borderWidth: 2,
     borderColor: '#A0A1A2',
     padding: 5,
@@ -105,8 +109,9 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   buttonObservaciones: {
-    top: 90, 
+    top: '6%', 
     width: '80%',
+    borderRadius: 10,
     borderWidth: 2,
     borderColor: '#FC5555',
     padding: 5,
@@ -116,33 +121,33 @@ const styles = StyleSheet.create({
   activatedButton: {
     alignSelf: 'center',
     top: 15, 
-    width: '95%',
+    width: '90%',
     margin: 3, 
-    marginTop: 20, 
+    marginBottom: 20, 
     paddingTop: 8, 
     paddingBottom: 8, 
     paddingLeft: 8, 
     paddingRight: 8, 
-    fontSize: 15, 
+    fontSize: fontScale, 
     borderWidth: 2, 
     borderRadius: 15, 
-    backgroundColor: 'green',
+    backgroundColor: '#9bf765',
     flexDirection: 'row',
     bottom: 15,
     justifyContent: 'flex-start',
-    borderColor: 'gray'
+    borderColor: 'gray',
   },
   deactivatedButton: {
     alignSelf: 'center',
     top: 15, 
-    width: '95%',
+    width: '90%',
     margin: 3, 
-    marginTop: 20, 
+    marginBottom: 20, 
     paddingTop: 8, 
     paddingBottom: 8, 
     paddingLeft: 8, 
     paddingRight: 8, 
-    fontSize: 15, 
+    fontSize: fontScale, 
     borderWidth: 2, 
     borderRadius: 15, 
     backgroundColor: '#ffffff',
@@ -152,29 +157,37 @@ const styles = StyleSheet.create({
     borderColor: 'gray'
   },
   buttonText: {
-    fontSize: 20,
+    fontSize: fontScale,
     color: 'black',
+    padding: 10,
+    paddingTop: 15,
+    paddingBottom: 15,
   },
   confirmarButtonTextDeactivated: {
     alignSelf: 'center',
-    fontSize: 20,
-    color: 'gray',
+    fontSize: fontScaleBotones,
+    color: '#cfcfcf',
+    padding: 10,
+    fontWeight: 'bold',
   },
   confirmarButtonTextActivated: {
     alignSelf: 'center',
-    fontSize: 20,
-    color: 'blue',
+    fontSize: fontScaleBotones,
+    color: '#2abbf5',
+    fontWeight: 'bold',
   },
   observacionesButtonText: {
     alignSelf: 'center',
-    fontSize: 20,
+    fontSize: fontScaleBotones,
     color: 'red',
+    padding: 10,
+    fontWeight: 'bold',
   },
   textFecha: {
     textAlign: "left",
     borderColor: 'gray',
-    padding: 5,
-    margin: 10,
+    fontSize: fontScale,
+    marginLeft: 10,
     width: '90%',
     color: '#47525E',
   }
